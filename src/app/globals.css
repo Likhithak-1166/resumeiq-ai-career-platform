@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-outfit: 'Outfit', sans-serif;
+  --font-handwriting: 'Dancing Script', cursive;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 40%, #ffd1dc 70%, #ffc0cb 100%);
+  color: #4a2e35;
+  overflow-x: hidden;
+  min-height: 100vh;
+  touch-action: manipulation;
+}
+
+/* Glassmorphism Styling */
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 20px 40px -15px rgba(255, 182, 193, 0.4), 
+              0 0 20px 0 rgba(255, 255, 255, 0.6) inset;
+}
+
+.glass-button {
+  background: linear-gradient(135deg, rgba(255, 182, 193, 0.9) 0%, rgba(255, 105, 180, 0.9) 100%);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 25px -5px rgba(255, 105, 180, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-button:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 15px 30px -5px rgba(255, 105, 180, 0.6);
+}
+
+.glass-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Handwritten Font */
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+.font-outfit {
+  font-family: var(--font-outfit);
+}
+
+/* Flame animation */
+@keyframes flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 1;
+  }
+  25% {
+    transform: scale(1.15) rotate(2deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(0.9) rotate(-2deg);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1.08) rotate(1deg);
+    opacity: 0.95;
+  }
+}
+
+.animate-flicker {
+  animation: flicker 0.8s infinite alternate ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 240, 245, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: #ffb6c1;
+  border-radius: 9999px;
+}
