@@ -1,55 +1,117 @@
-# pandaaaa...'s Birthday Surprise Website 🎂❤️
+# ResumeIQ – AI Resume Analyzer & Career Assistant 🚀
 
-A premium, mobile-first, highly interactive, and emotional Birthday Surprise web application built with **Next.js 15**, **React**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, **GSAP**, and **canvas-confetti**.
-
----
-
-## ✨ Features & Surprise Screens
-
-1. **Screen 1 – Welcome**: Soft pastel pink theme, floating animated hearts, teddy bears holding a birthday cake graphic, and interactive *Yes / No* buttons.
-2. **Screen 2 – Balloon Game**: Pop 4 colorful balloons to reveal hidden message words (*You Are So Special ❤️*) with sound effects & confetti.
-3. **Screen 3 – Birthday Cake**: Interactive candle blowing with a 3-second wish countdown, flame flicker animations, smoke particles, and confetti burst.
-4. **Screen 4 – Rose Bouquet**: Elegant red rose bouquet card with floating heart hover FX.
-5. **Screen 5 – Sweet Memories**: Reusable horizontal swipeable photo gallery card stack with smooth Framer Motion drag gestures and progress indicators.
-6. **Screen 6 – Heartfelt Letter**: Interactive 3D letter envelope with wax seal that unfolds and displays letter content using typewriter printing.
-7. **Screen 7 – Final Surprise**: Cute gift box tap reveal ➔ 3-2-1 Animated Countdown ➔ Canvas Fireworks & Confetti explosion.
-8. **Screen 8 – Final Celebration**: Replay surprise button, continuous floating hearts particle FX, and full celebration message.
+**ResumeIQ** is an AI-powered career platform designed to help job seekers, software engineers, and candidates analyze their resumes, pass ATS applicant tracking systems, identify target role skill gaps, receive real-time section rewrites, and follow personalized learning roadmaps & project recommendations.
 
 ---
 
-## 🛠️ How to Customize
+## ✨ Features
 
-### 1. Replace Memory Photos
-Edit `src/config/photos.ts`:
-```typescript
-export const MEMORY_PHOTOS: PhotoMemory[] = [
-  {
-    id: 1,
-    photoUrl: "/images/your_photo1.jpg", // Place your photos inside /public/images/
-    caption: "its you ❤️",
-    alt: "Memory 1",
-  },
-  // Add as many photos as you like!
-];
+- **🔒 Secure JWT Authentication**: User registration, login, token authentication, and protected routes.
+- **📄 Resume Text Parser**: Extracts text from PDF (PyMuPDF) and DOCX (`python-docx`) formats.
+- **🤖 Dual AI Engine**: Google Gemini API (`gemini-2.5-flash`) with a smart offline NLP fallback engine for zero downtime.
+- **📊 Detailed Score Breakdown**: Overall Resume Score, ATS Compatibility Score, Section Scores (Summary, Skills, Experience, Projects, Education, Formatting).
+- **🎯 Job Description Matcher**: Compare your resume against any target job posting to get match score %, matched keywords, missing keywords, and match suggestions.
+- **✨ AI Section & Bullet Rewriter**: Generates ATS-friendly and achievement-focused rewrites with zero hallucinated facts.
+- **🗺️ Skill Gap & Learning Roadmap**: Identify missing skills for target roles (Java Developer, Full Stack, AI/ML, Data Analyst, Software Engineer, Cloud Engineer, etc.) with structured learning paths.
+- **🛠️ Portfolio Project Recommendations**: Hands-on project ideas engineered to fill missing skills on your resume.
+- **📈 Score Progression Chart**: Track overall score improvements over time using Recharts interactive trend graphs.
+- **🖨️ PDF Report Download**: Printable CSS styling to download full analysis reports (`window.print()`).
+
+---
+
+## 🛠️ Technology Stack
+
+- **Frontend**: React 18, Vite, Tailwind CSS, Recharts, Lucide React, Axios, React Router v6.
+- **Backend**: Python 3.13, FastAPI, Uvicorn, SQLAlchemy ORM, Pydantic, PyMuPDF, python-docx, PyJWT, bcrypt.
+- **Database**: SQLite (default zero-dependency) / PostgreSQL compatible.
+- **AI Service Layer**: Google Gemini API (`google-genai`) with intelligent NLP fallback engine.
+
+---
+
+## 📁 Repository Structure
+
+```text
+resumeiq-ai-career-platform/
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── auth.py
+│   │   │   ├── resumes.py
+│   │   │   ├── analysis.py
+│   │   │   ├── job_match.py
+│   │   │   └── dashboard.py
+│   │   ├── core/
+│   │   │   ├── config.py
+│   │   │   ├── database.py
+│   │   │   └── security.py
+│   │   ├── models/
+│   │   │   ├── user.py
+│   │   │   ├── resume.py
+│   │   │   ├── analysis.py
+│   │   │   └── job_match.py
+│   │   ├── schemas/
+│   │   │   └── schemas.py
+│   │   ├── services/
+│   │   │   ├── parser.py
+│   │   │   └── ai_service.py
+│   │   └── main.py
+│   ├── test_e2e.py
+│   ├── requirements.txt
+│   └── .env.example
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   ├── package.json
+│   ├── vite.config.js
+│   └── tailwind.config.js
+├── README.md
+└── .gitignore
 ```
 
-### 2. Edit Text Messages & Letter
-Edit `src/config/content.ts`:
-- Change headings, subheadings, button labels, countdown text, or the Heartfelt Letter content.
-
-### 3. Customize Background Music
-Edit `src/config/audio.ts` or place your favourite background audio file in `public/audio/birthday_music.mp3`.
-
 ---
 
-## 🚀 How to Run Locally
+## ⚡ Quick Start
 
+### 1. Clone Repository
 ```bash
-# Install dependencies
-npm install
-
-# Run development server
-npm run dev
-
-# Open http://localhost:3000 in your browser
+git clone https://github.com/Likhithak-1166/resumeiq-ai-career-platform.git
+cd resumeiq-ai-career-platform
 ```
+
+### 2. Backend Setup
+```bash
+cd backend
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+Backend server will run at `http://127.0.0.1:8000` with Swagger docs at `http://127.0.0.1:8000/docs`.
+
+### 3. Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Frontend web application will run at `http://localhost:5173/`.
+
+---
+
+## 🔑 Environment Variables
+
+Copy `backend/.env.example` to `backend/.env`:
+```env
+SECRET_KEY=resumeiq_super_secret_jwt_key_2026
+DATABASE_URL=sqlite:///./resumeiq.db
+GEMINI_API_KEY=your_gemini_api_key_here  # Optional: smart NLP engine activates automatically if omitted
+```
+
+---
+
+## 📜 License
+
+MIT License. Designed & Built for ResumeIQ Platform.
