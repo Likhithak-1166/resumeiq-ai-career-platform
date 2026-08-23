@@ -15,7 +15,7 @@ class Settings(BaseModel):
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
     
     # File Storage
-    UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "uploads"))
+    UPLOAD_DIR: str = os.getenv("UPLOAD_DIR", "/tmp/uploads")
     MAX_FILE_SIZE_MB: int = 10  # 10 MB limit
     ALLOWED_EXTENSIONS: set = {".pdf", ".docx"}
 
